@@ -5,9 +5,10 @@
  * @module pages/CyclesAdmin
  */
 
-import { useState, useEffect, useCallback } from 'react';
+import { Fragment, useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { listCycles, triggerCycle } from '../utils/api.js';
+import { EmptyDiscoveryRow } from './EmptyDiscoveryRow.jsx';
 
 const fmt = (iso) => {
   if (!iso) return '-';
@@ -92,19 +93,22 @@ const CyclesAdmin = () => {
             {cycles.map((c) => {
               const s = c.stats || {};
               return (
-                <tr key={c.cycleId} style={{ borderTop: '1px solid #e9ebed' }}>
-                  <td style={td}><Link to={`/recert/${c.cycleId}`}>{c.cycleId}</Link></td>
-                  <td style={td}>{c.cycleType}</td>
-                  <td style={td}><span style={{ color: STATUS_COLORS[c.status] || '#5f6b7a', fontWeight: 600 }}>{c.status}</span></td>
-                  <td style={td}>{fmt(c.startDate)}</td>
-                  <td style={td}>{c.totalResources}</td>
-                  <td style={td}>{c.totalOwners}</td>
-                  <td style={{ ...td, color: '#037f0c', fontWeight: 600 }}>{s.certified ?? 0}</td>
-                  <td style={{ ...td, color: '#d91515', fontWeight: 600 }}>{s.revoked ?? 0}</td>
-                  <td style={{ ...td, color: '#8d6605', fontWeight: 600 }}>{s.modified ?? 0}</td>
-                  <td style={td}>{s.pending ?? 0}</td>
-                  <td style={td}>{c.completionPct ?? 0}%</td>
-                </tr>
+                <Fragment key={c.cycleId}>
+                  <tr style={{ borderTop: '1px solid #e9ebed' }}>
+                    <td style={td}><Link to={`/recert/${c.cycleId}`}>{c.cycleId}</Link></td>
+                    <td style={td}>{c.cycleType}</td>
+                    <td style={td}><span style={{ color: STATUS_COLORS[c.status] || '#5f6b7a', fontWeight: 600 }}>{c.status}</span></td>
+                    <td style={td}>{fmt(c.startDate)}</td>
+                    <td style={td}>{c.totalResources}</td>
+                    <td style={td}>{c.totalOwners}</td>
+                    <td style={{ ...td, color: '#037f0c', fontWeight: 600 }}>{s.certified ?? 0}</td>
+                    <td style={{ ...td, color: '#d91515', fontWeight: 600 }}>{s.revoked ?? 0}</td>
+                    <td style={{ ...td, color: '#8d6605', fontWeight: 600 }}>{s.modified ?? 0}</td>
+                    <td style={td}>{s.pending ?? 0}</td>
+                    <td style={td}>{c.completionPct ?? 0}%</td>
+                  </tr>
+                  <EmptyDiscoveryRow cycle={c} />
+                </Fragment>
               );
             })}
           </tbody>
